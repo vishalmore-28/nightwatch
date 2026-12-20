@@ -1,0 +1,84 @@
+{
+  "runId": "run-20261220-112605",
+  "schemaVersion": 1,
+  "targetRepo": "D:\\agent\\clones\\demo-target",
+  "targetBranch": "main",
+  "status": "COMPLETED",
+  "cycleNumber": 1,
+  "startedAt": "2026-12-20T11:26:05.701Z",
+  "updatedAt": "2026-12-20T11:26:06.958Z",
+  "currentStep": "GENERATE_REPORT",
+  "completedSteps": [
+    "REPO_AUDIT",
+    "SCAN_ALL",
+    "TRIAGE_AND_PRIORITIZE",
+    "REMEDIATE_WITH_TIRION",
+    "VALIDATE_AND_GATE",
+    "GENERATE_REPORT"
+  ],
+  "totalFixAttemptsUsed": 0,
+  "scannerSummaries": [
+    {
+      "source": "sonarqube",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "qualityGate": "UNAVAILABLE",
+      "message": "SONAR_TOKEN or SONAR_TARGET_PROJECT_KEY not configured",
+      "durationMs": 0
+    },
+    {
+      "source": "semgrep",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "message": "semgrep CLI is not installed or not on PATH",
+      "durationMs": 4
+    },
+    {
+      "source": "gitleaks",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "durationMs": 655
+    },
+    {
+      "source": "osv",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "message": "No supported dependency manifests/lockfiles found",
+      "durationMs": 140
+    }
+  ],
+  "findings": [],
+  "tasks": [],
+  "recoveryEvents": [],
+  "cycleHistory": [
+    {
+      "cycleNumber": 1,
+      "startedAt": "2026-12-20T11:26:05.749Z",
+      "completedAt": "2026-12-20T11:26:06.918Z",
+      "findingsTotal": 0,
+      "humanOnlyCount": 0,
+      "passedCount": 0,
+      "failedCount": 0,
+      "qualityGate": "UNAVAILABLE",
+      "unavailableScanners": [
+        "sonarqube",
+        "semgrep"
+      ]
+    }
+  ],
+  "qualityGate": "UNAVAILABLE",
+  "audit": {
+    "repoPath": "D:\\agent\\clones\\demo-target",
+    "repoName": "demo-target",
+    "defaultBranch": "main",
+    "currentCommit": "edf3277",
+    "primaryLanguage": "JavaScript",
+    "buildSystems": [
+      "npm"
+    ],
+    "detectedTestCommand": "npm test",
+    "fileCount": 3,
+    "auditedAt": "2026-12-20T11:26:05.893Z"
+  },
+  "completedAt": "2026-12-20T11:26:06.958Z"
+}

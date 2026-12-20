@@ -1,0 +1,82 @@
+{
+  "runId": "run-20261220-114806",
+  "schemaVersion": 1,
+  "targetRepo": "D:\\agent\\clones\\nightwatch-demo-target",
+  "targetBranch": "main",
+  "status": "COMPLETED",
+  "cycleNumber": 1,
+  "startedAt": "2026-12-20T11:48:06.003Z",
+  "updatedAt": "2026-12-20T11:48:20.259Z",
+  "currentStep": "GENERATE_REPORT",
+  "completedSteps": [
+    "REPO_AUDIT",
+    "SCAN_ALL",
+    "TRIAGE_AND_PRIORITIZE",
+    "REMEDIATE_WITH_TIRION",
+    "VALIDATE_AND_GATE",
+    "GENERATE_REPORT"
+  ],
+  "totalFixAttemptsUsed": 0,
+  "scannerSummaries": [
+    {
+      "source": "sonarqube",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "qualityGate": "UNAVAILABLE",
+      "message": "SONAR_TOKEN or SONAR_TARGET_PROJECT_KEY not configured",
+      "durationMs": 0
+    },
+    {
+      "source": "semgrep",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "durationMs": 10174
+    },
+    {
+      "source": "gitleaks",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "durationMs": 599
+    },
+    {
+      "source": "osv",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "message": "No supported dependency manifests/lockfiles found",
+      "durationMs": 3042
+    }
+  ],
+  "findings": [],
+  "tasks": [],
+  "recoveryEvents": [],
+  "cycleHistory": [
+    {
+      "cycleNumber": 1,
+      "startedAt": "2026-12-20T11:48:06.030Z",
+      "completedAt": "2026-12-20T11:48:20.204Z",
+      "findingsTotal": 0,
+      "humanOnlyCount": 0,
+      "passedCount": 0,
+      "failedCount": 0,
+      "qualityGate": "UNAVAILABLE",
+      "unavailableScanners": [
+        "sonarqube"
+      ]
+    }
+  ],
+  "qualityGate": "UNAVAILABLE",
+  "audit": {
+    "repoPath": "D:\\agent\\clones\\nightwatch-demo-target",
+    "repoName": "nightwatch-demo-target",
+    "defaultBranch": "main",
+    "currentCommit": "2499e5b",
+    "primaryLanguage": "JavaScript",
+    "buildSystems": [
+      "npm"
+    ],
+    "detectedTestCommand": "npm test",
+    "fileCount": 4,
+    "auditedAt": "2026-12-20T11:48:06.156Z"
+  },
+  "completedAt": "2026-12-20T11:48:20.259Z"
+}

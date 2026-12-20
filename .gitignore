@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+runs/**/*.key
+*.key
+
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Cloned target repositories & temporary files
+clones/
+*.tmp
+.tmp/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Note: runs/ contains sanitized, redacted logs required for audit/hackathon proof.
+# Always verify with gitleaks before pushing runs/ to a public repository.

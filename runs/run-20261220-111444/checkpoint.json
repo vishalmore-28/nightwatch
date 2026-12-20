@@ -1,0 +1,87 @@
+{
+  "runId": "run-20261220-111444",
+  "schemaVersion": 1,
+  "targetRepo": "D:\\agent\\clones\\demo-target",
+  "targetBranch": "main",
+  "status": "COMPLETED",
+  "cycleNumber": 1,
+  "startedAt": "2026-12-20T11:14:44.514Z",
+  "updatedAt": "2026-12-20T11:14:44.951Z",
+  "currentStep": "GENERATE_REPORT",
+  "completedSteps": [
+    "REPO_AUDIT",
+    "SCAN_ALL",
+    "TRIAGE_AND_PRIORITIZE",
+    "REMEDIATE_WITH_TIRION",
+    "VALIDATE_AND_GATE",
+    "GENERATE_REPORT"
+  ],
+  "totalFixAttemptsUsed": 0,
+  "scannerSummaries": [
+    {
+      "source": "sonarqube",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "qualityGate": "UNAVAILABLE",
+      "message": "SONAR_TOKEN or SONAR_TARGET_PROJECT_KEY not configured",
+      "durationMs": 0
+    },
+    {
+      "source": "semgrep",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "message": "semgrep CLI is not installed or not on PATH",
+      "durationMs": 3
+    },
+    {
+      "source": "gitleaks",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "message": "gitleaks CLI is not installed or not on PATH",
+      "durationMs": 2
+    },
+    {
+      "source": "osv",
+      "status": "UNAVAILABLE",
+      "findingsCount": 0,
+      "message": "osv-scanner CLI is not installed or not on PATH",
+      "durationMs": 2
+    }
+  ],
+  "findings": [],
+  "tasks": [],
+  "recoveryEvents": [],
+  "cycleHistory": [
+    {
+      "cycleNumber": 1,
+      "startedAt": "2026-12-20T11:14:44.535Z",
+      "completedAt": "2026-12-20T11:14:44.911Z",
+      "findingsTotal": 0,
+      "humanOnlyCount": 0,
+      "passedCount": 0,
+      "failedCount": 0,
+      "qualityGate": "UNAVAILABLE",
+      "unavailableScanners": [
+        "sonarqube",
+        "semgrep",
+        "gitleaks",
+        "osv"
+      ]
+    }
+  ],
+  "qualityGate": "UNAVAILABLE",
+  "audit": {
+    "repoPath": "D:\\agent\\clones\\demo-target",
+    "repoName": "demo-target",
+    "defaultBranch": "main",
+    "currentCommit": "edf3277",
+    "primaryLanguage": "JavaScript",
+    "buildSystems": [
+      "npm"
+    ],
+    "detectedTestCommand": "npm test",
+    "fileCount": 3,
+    "auditedAt": "2026-12-20T11:14:44.691Z"
+  },
+  "completedAt": "2026-12-20T11:14:44.951Z"
+}

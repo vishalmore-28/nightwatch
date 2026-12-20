@@ -1,0 +1,33 @@
+{
+  "name": "nightwatch",
+  "version": "1.0.0",
+  "description": "NightWatch — Autonomous AI DevSecOps Crew built on Omega and Tirion",
+  "main": "dist/src/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "test": "tsc -p tsconfig.json && node --test dist/test/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "devsecops",
+    "omega",
+    "tirion",
+    "sonarqube",
+    "autonomous-agents"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.3",
+    "@future-agi/omega-memory": "^1.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
