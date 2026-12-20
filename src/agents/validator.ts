@@ -328,6 +328,8 @@ export async function executeRemediationWithRetry(params: {
         tirionCommand: params.config.tirionCommand,
         permissionMode: params.config.tirionPermissionMode,
         timeoutMs: params.config.tirionTimeoutMs,
+        providerProfile: params.config.tirionProviderProfile,
+        baseModel: params.config.tirionBaseModel,
         testCmd: params.testCmd,
         previousFailure,
         knownSecrets: params.config.secretValues,

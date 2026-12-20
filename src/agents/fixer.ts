@@ -16,6 +16,8 @@ interface TirionCapabilities {
   readonly buildMode: boolean;
   readonly workspaceAccess: boolean;
   readonly nativeTimeout: boolean;
+  readonly providerProfile: boolean;
+  readonly baseModel: boolean;
 }
 
 const capabilityCache = new Map<string, TirionCapabilities>();
@@ -81,6 +83,8 @@ export async function detectTirionCapabilities(
     buildMode: available && combined.includes("--mode "),
     workspaceAccess: available && combined.includes("--access "),
     nativeTimeout: available && combined.includes("--timeout "),
+    providerProfile: available && combined.includes("--build-provider-profile"),
+    baseModel: available && combined.includes("--build-base-model"),
   };
   capabilityCache.set(tirionCommand, capabilities);
   return capabilities;
@@ -97,6 +101,8 @@ export async function invokeTirionFixer(
     tirionCommand: string;
     permissionMode: string;
     timeoutMs: number;
+    providerProfile?: string;
+    baseModel?: string;
     testCmd: string;
     previousFailure?: string;
     knownSecrets?: readonly string[];
@@ -127,6 +133,12 @@ export async function invokeTirionFixer(
 
   const capabilities = await detectTirionCapabilities(options.tirionCommand, execFn);
   const args: string[] = [];
+  if (capabilities.providerProfile && options.providerProfile?.trim()) {
+    args.push("--build-provider-profile", options.providerProfile.trim());
+  }
+  if (capabilities.baseModel && options.baseModel?.trim()) {
+    args.push("--build-base-model", options.baseModel.trim());
+  }
   if (capabilities.buildMode) {
     args.push("--mode", "build");
   }

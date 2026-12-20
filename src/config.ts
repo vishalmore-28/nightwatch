@@ -26,6 +26,8 @@ export interface NightWatchConfig {
   readonly tirionCommand: string;
   readonly tirionPermissionMode: string;
   readonly tirionTimeoutMs: number;
+  readonly tirionProviderProfile: string;
+  readonly tirionBaseModel: string;
   readonly omegaModel: string;
   readonly omegaProvider: string;
   readonly scanIntervalMinutes: number;
@@ -148,6 +150,8 @@ export function loadConfig(
     tirionCommand: readString(env, "TIRION_COMMAND", "tirion"),
     tirionPermissionMode: readString(env, "TIRION_PERMISSION_MODE", "allow-and-record"),
     tirionTimeoutMs: Math.floor(readPositiveNumber(env, "TIRION_TIMEOUT_MS", 300_000)),
+    tirionProviderProfile: readString(env, "TIRION_PROVIDER_PROFILE"),
+    tirionBaseModel: readString(env, "TIRION_BASE_MODEL"),
     omegaModel: readString(env, "OMEGA_MODEL", "echo"),
     omegaProvider: readString(env, "OMEGA_PROVIDER", "echo"),
     scanIntervalMinutes: readPositiveNumber(env, "SCAN_INTERVAL_MINUTES", 35),

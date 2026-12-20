@@ -58,7 +58,7 @@ Record a short clip of Tirion reviewing/editing a file inside `D:\agent` for the
 >
 > Crash-safe checkpoints, secret redaction before any LLM call, isolated branches (never auto-merges), and an honest morning handover report.
 >
-> Repo: `<YOUR_GITHUB_URL>`
+> Repo: https://github.com/vishalmore-28/nightwatch
 > Thanks @WeMakeDevs!
 
 ### Draft LinkedIn Post
@@ -66,7 +66,7 @@ Record a short clip of Tirion reviewing/editing a file inside `D:\agent` for the
 >
 > While developers are away, NightWatch coordinates 5 agents on **Future AGI Omega** to audit a repo with SonarQube Cloud, Semgrep, Gitleaks, and OSV-Scanner; redact secrets before any LLM call (`P0 / human-only`); delegate scoped fixes to **Sonar Tirion** on isolated Git branches; validate with tests + rescans + SonarQube Quality Gate (with 1 bounded retry); survive crashes via atomic checkpoints; and leave an honest morning report.
 >
-> GitHub: `<YOUR_GITHUB_URL>`
+> GitHub: https://github.com/vishalmore-28/nightwatch
 > SonarQube Cloud: `<YOUR_SONARCLOUD_URL>`
 > Demo: `<YOUR_DEMO_VIDEO_URL>`
 >
