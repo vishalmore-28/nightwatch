@@ -10,6 +10,7 @@ import {
   listChangedFiles,
   openDraftPr,
   returnToDefaultBranch,
+  stashFailedAttemptOnBranch,
 } from "../utils/git.js";
 import { invokeTirionFixer } from "./fixer.js";
 import type {
@@ -449,6 +450,17 @@ export async function executeRemediationWithRetry(params: {
         retry ? "VALIDATION_RETRY" : "VALIDATION_FAILED",
         `${task.id} attempt ${task.attempts}/${maxAttempts} failed: ${validation.failureSummary}`,
         { cycleNumber: params.cycleNumber, step: "VALIDATE_AND_GATE" },
+      );
+    }
+
+    if (task.status !== "PASSED_READY_FOR_REVIEW") {
+      // Preserve any uncommitted edits on the isolated branch so main stays clean for subsequent tasks.
+      await stashFailedAttemptOnBranch(
+        params.repoPath,
+        params.defaultBranch,
+        task.branchName,
+        `wip(nightwatch): preserve incomplete attempt for ${task.id}`,
+        execFn,
       );
     }
 

@@ -277,6 +277,38 @@ export async function openDraftPr(
   };
 }
 
+export async function stashFailedAttemptOnBranch(
+  repoPath: string,
+  defaultBranch: string,
+  branchName: string,
+  commitMessage: string,
+  execFn: CommandExecutor = runCommand,
+): Promise<GitOperationResult> {
+  const current = await getCurrentBranch(repoPath, execFn);
+  if (current === defaultBranch || !branchName.startsWith("nightwatch/")) {
+    return {
+      ok: false,
+      message: `Safety guard blocked WIP commit on protected branch "${current}"`,
+    };
+  }
+  const dirty = await hasUncommittedChanges(repoPath, execFn);
+  if (!dirty) {
+    return { ok: true, message: "Working tree already clean" };
+  }
+  const addRes = await execFn("git", ["add", "-A"], { cwd: repoPath, timeoutMs: 20_000 });
+  if (addRes.exitCode !== 0) {
+    return { ok: false, message: `git add failed: ${addRes.stderr}` };
+  }
+  const commitRes = await execFn("git", ["commit", "-m", commitMessage], {
+    cwd: repoPath,
+    timeoutMs: 20_000,
+  });
+  if (commitRes.exitCode !== 0) {
+    return { ok: false, message: `git commit failed: ${commitRes.stderr}` };
+  }
+  return { ok: true, message: `Preserved failed attempt on isolated branch ${branchName}` };
+}
+
 export async function returnToDefaultBranch(
   repoPath: string,
   defaultBranch: string,

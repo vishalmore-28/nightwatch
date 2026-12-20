@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sonar-3fd5ae0d42f8",
+    "fingerprint": "3fd5ae0d42f8fc3e0cf80c73c49e14233e7d549d9f2eb5051b576c3988ad0e4d",
+    "source": "sonarqube",
+    "category": "security",
+    "ruleId": "javascript:S1523",
+    "title": "Make sure that this dynamic injection or execution of code is safe.",
+    "description": "Make sure that this dynamic injection or execution of code is safe.",
+    "severity": "high",
+    "filePath": "src/app.js",
+    "lineNumber": 14,
+    "priority": "P1",
+    "priorityReason": "High-severity security finding from sonarqube.",
+    "status": "QUEUED_FOR_FIX",
+    "recommendation": "Resolve SonarQube rule javascript:S1523 without disabling quality checks.",
+    "detectedAt": "2026-12-20T18:00:25.219Z"
+  },
+  {
+    "id": "semgrep-4c4af0200759",
+    "fingerprint": "4c4af0200759e536e17d18c5a84fa8179d8ec21bec62cbaf58adfe799ac8496e",
+    "source": "semgrep",
+    "category": "security",
+    "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+    "title": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Tr",
+    "description": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed. ",
+    "severity": "high",
+    "filePath": "src/app.js",
+    "lineNumber": 17,
+    "priority": "P1",
+    "priorityReason": "High-severity security finding from semgrep.",
+    "status": "QUEUED_FOR_FIX",
+    "recommendation": "Remediate static analysis finding javascript.lang.security.detect-child-process.detect-child-process with safe coding practices.",
+    "detectedAt": "2026-12-20T18:00:38.579Z"
+  },
+  {
+    "id": "semgrep-6ee4a212e687",
+    "fingerprint": "6ee4a212e6876ebdf900af7cd15e8fd62b1403e3d7b8bed21977020fd74f153e",
+    "source": "semgrep",
+    "category": "security",
+    "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+    "title": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the progr",
+    "description": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+    "severity": "medium",
+    "filePath": "src/app.js",
+    "lineNumber": 14,
+    "priority": "P2",
+    "priorityReason": "Medium-severity security finding from semgrep.",
+    "status": "QUEUED_FOR_FIX",
+    "recommendation": "Remediate static analysis finding javascript.browser.security.eval-detected.eval-detected with safe coding practices.",
+    "detectedAt": "2026-12-20T18:00:38.579Z"
+  }
+]

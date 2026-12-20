@@ -18,6 +18,7 @@ interface TirionCapabilities {
   readonly nativeTimeout: boolean;
   readonly providerProfile: boolean;
   readonly baseModel: boolean;
+  readonly denyTool: boolean;
 }
 
 const capabilityCache = new Map<string, TirionCapabilities>();
@@ -57,7 +58,7 @@ export function buildRemediationPrompt(
     "1. Make the minimal change needed to resolve only this finding.",
     "2. Do not modify unrelated files or disable scanner rules/suppressions.",
     "3. Do not read environment variables or print credentials.",
-    `4. Run the test command \`${testCmd || "none configured"}\` only if safe and report a brief summary of what you changed.`,
+    `4. Do NOT run shell or test commands yourself — NightWatch's validator runs \`${testCmd || "tests"}\` and rescans right after you finish. Report a brief summary of what you changed.`,
   );
 
   return lines.join("\n");
@@ -85,6 +86,7 @@ export async function detectTirionCapabilities(
     nativeTimeout: available && combined.includes("--timeout "),
     providerProfile: available && combined.includes("--build-provider-profile"),
     baseModel: available && combined.includes("--build-base-model"),
+    denyTool: available && combined.includes("--deny-tool "),
   };
   capabilityCache.set(tirionCommand, capabilities);
   return capabilities;
@@ -151,6 +153,10 @@ export async function invokeTirionFixer(
   }
   if (capabilities.permissionMode && options.permissionMode.trim()) {
     args.push("--prompt-permission-mode", options.permissionMode.trim());
+  }
+  if (capabilities.denyTool) {
+    // NightWatch's validator runs tests and rescans outside Tirion's sandbox.
+    args.push("--deny-tool", "shell");
   }
   args.push("--prompt", prompt);
 

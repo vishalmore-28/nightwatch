@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NightWatch Morning Report — run-20261220-180023</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e14;
+      --card: #141923;
+      --border: #252d3d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --ok: #2ea043;
+      --warn: #d29922;
+      --fail: #f85149;
+      --accent: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 32px 20px; }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .stat .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .stat .value { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: #1e2636; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+    a { color: var(--accent); text-decoration: none; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #1e2636; }
+    .badge.ok { background: rgba(46, 160, 67, 0.2); color: #56d364; }
+    .issues { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .issue { padding: 10px 14px; border-radius: 8px; border-left: 4px solid var(--border); background: #10141d; }
+    .issue.p0, .issue.fail { border-left-color: var(--fail); }
+    .issue.warn { border-left-color: var(--warn); }
+    .issue.info { border-left-color: var(--accent); }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>NightWatch Morning Report</h1>
+      <p class="muted">Run <code>run-20261220-180023</code> · Repo <code>nightwatch-demo-target</code> (<code>main</code>) · Runtime 4m · 1 cycle(s) · Status <code>COMPLETED</code></p>
+    </header>
+    <div class="grid">
+      <div class="stat"><div class="label">Quality Gate</div><div class="value">NONE</div></div>
+      <div class="stat"><div class="label">Findings</div><div class="value">3</div></div>
+      <div class="stat"><div class="label">Ready for Review</div><div class="value">0</div></div>
+      <div class="stat"><div class="label">Failed / Needs Human</div><div class="value">3</div></div>
+      <div class="stat"><div class="label">Secrets Refused (P0)</div><div class="value">0</div></div>
+      <div class="stat"><div class="label">Crash Recoveries</div><div class="value">0</div></div>
+    </div>
+    <section>
+      <h2>Fixes Ready for Human Review</h2>
+      <p class="muted">No automated branches passed all gates during this run.</p>
+    </section>
+    <section>
+      <h2>What Went Wrong / Refused / Needs You</h2>
+      <ul class="issues"><li class="issue fail"><strong>FIX FAILED:</strong> <code>task-3fd5ae0d42</code> (javascript:S1523, 2/2 attempts) — Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE). No PR opened.</li>
+<li class="issue fail"><strong>FIX FAILED:</strong> <code>task-4c4af02007</code> (javascript.lang.security.detect-child-process.detect-child-process, 2/2 attempts) — tirion: session sess_2870e72d7a30fb68
+tool: read_slice, src/app.js
+tool: grep, child_process
+tool: grep, child_process
+tirion: provider retry 1, rate limited, retrying in 17s, You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. * Quota exceeded for metric: generativelanguage.goog…
+tool: shell, npm test
+warning: Credential variables are withheld because this sandbox cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (windows-restricted-token): This command&#39;s Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.
+warning: declined request_user_input (shell_credentials: How should commands use y
+...[truncated 2511 chars] No PR opened.</li>
+<li class="issue fail"><strong>FIX FAILED:</strong> <code>task-6ee4a212e6</code> (javascript.browser.security.eval-detected.eval-detected, 0/2 attempts) — Repository has uncommitted changes on branch &quot;main&quot;; refusing to overwrite user work. No PR opened.</li></ul>
+    </section>
+    <footer>Generated by NightWatch (Omega + Tirion) · 17 sanitized log events · Human approval required before merging.</footer>
+  </div>
+</body>
+</html>

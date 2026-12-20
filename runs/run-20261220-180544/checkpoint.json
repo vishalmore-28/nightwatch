@@ -1,0 +1,250 @@
+{
+  "runId": "run-20261220-180544",
+  "schemaVersion": 1,
+  "targetRepo": "D:\\agent\\clones\\nightwatch-demo-target",
+  "targetBranch": "main",
+  "status": "COMPLETED",
+  "cycleNumber": 1,
+  "startedAt": "2026-12-20T18:05:44.279Z",
+  "updatedAt": "2026-12-20T18:08:01.500Z",
+  "currentStep": "GENERATE_REPORT",
+  "completedSteps": [
+    "REPO_AUDIT",
+    "SCAN_ALL",
+    "TRIAGE_AND_PRIORITIZE",
+    "REMEDIATE_WITH_TIRION",
+    "VALIDATE_AND_GATE",
+    "GENERATE_REPORT"
+  ],
+  "totalFixAttemptsUsed": 4,
+  "scannerSummaries": [
+    {
+      "source": "sonarqube",
+      "status": "COMPLETED",
+      "findingsCount": 1,
+      "qualityGate": "NONE",
+      "durationMs": 855
+    },
+    {
+      "source": "semgrep",
+      "status": "COMPLETED",
+      "findingsCount": 2,
+      "durationMs": 13753
+    },
+    {
+      "source": "gitleaks",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "durationMs": 1012
+    },
+    {
+      "source": "osv",
+      "status": "COMPLETED",
+      "findingsCount": 0,
+      "message": "No supported dependency manifests/lockfiles found",
+      "durationMs": 1311
+    }
+  ],
+  "findings": [
+    {
+      "id": "sonar-3fd5ae0d42f8",
+      "fingerprint": "3fd5ae0d42f8fc3e0cf80c73c49e14233e7d549d9f2eb5051b576c3988ad0e4d",
+      "source": "sonarqube",
+      "category": "security",
+      "ruleId": "javascript:S1523",
+      "title": "Make sure that this dynamic injection or execution of code is safe.",
+      "description": "Make sure that this dynamic injection or execution of code is safe.",
+      "severity": "high",
+      "filePath": "src/app.js",
+      "lineNumber": 14,
+      "priority": "P1",
+      "priorityReason": "High-severity security finding from sonarqube.",
+      "status": "QUEUED_FOR_FIX",
+      "recommendation": "Resolve SonarQube rule javascript:S1523 without disabling quality checks.",
+      "detectedAt": "2026-12-20T18:05:45.487Z"
+    },
+    {
+      "id": "semgrep-4c4af0200759",
+      "fingerprint": "4c4af0200759e536e17d18c5a84fa8179d8ec21bec62cbaf58adfe799ac8496e",
+      "source": "semgrep",
+      "category": "security",
+      "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+      "title": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Tr",
+      "description": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed. ",
+      "severity": "high",
+      "filePath": "src/app.js",
+      "lineNumber": 17,
+      "priority": "P1",
+      "priorityReason": "High-severity security finding from semgrep.",
+      "status": "QUEUED_FOR_FIX",
+      "recommendation": "Remediate static analysis finding javascript.lang.security.detect-child-process.detect-child-process with safe coding practices.",
+      "detectedAt": "2026-12-20T18:05:59.240Z"
+    },
+    {
+      "id": "semgrep-6ee4a212e687",
+      "fingerprint": "6ee4a212e6876ebdf900af7cd15e8fd62b1403e3d7b8bed21977020fd74f153e",
+      "source": "semgrep",
+      "category": "security",
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "title": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the progr",
+      "description": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "severity": "medium",
+      "filePath": "src/app.js",
+      "lineNumber": 14,
+      "priority": "P2",
+      "priorityReason": "Medium-severity security finding from semgrep.",
+      "status": "QUEUED_FOR_FIX",
+      "recommendation": "Remediate static analysis finding javascript.browser.security.eval-detected.eval-detected with safe coding practices.",
+      "detectedAt": "2026-12-20T18:05:59.240Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-3fd5ae0d42",
+      "findingId": "sonar-3fd5ae0d42f8",
+      "fingerprint": "3fd5ae0d42f8fc3e0cf80c73c49e14233e7d549d9f2eb5051b576c3988ad0e4d",
+      "shortFingerprint": "3fd5ae0d42",
+      "source": "sonarqube",
+      "ruleId": "javascript:S1523",
+      "severity": "high",
+      "priority": "P1",
+      "filePath": "src/app.js",
+      "lineNumber": 14,
+      "sanitizedDescription": "Make sure that this dynamic injection or execution of code is safe.",
+      "branchName": "nightwatch/3fd5ae0d42",
+      "status": "FAILED_NEEDS_HUMAN",
+      "attempts": 2,
+      "maxAttempts": 2,
+      "validationHistory": [
+        {
+          "taskId": "task-3fd5ae0d42",
+          "attempt": 1,
+          "testStatus": "PASSED",
+          "testSummary": "Tests passed (npm test)",
+          "rescanStatus": "FAILED",
+          "rescanSummary": "SonarQube still reports javascript:S1523 in src/app.js",
+          "sonarGateStatus": "SKIPPED",
+          "sonarSummary": "SonarQube Quality Gate: NONE",
+          "overallPassed": false,
+          "failureSummary": "Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE).",
+          "validatedAt": "2026-12-20T18:06:28.786Z"
+        },
+        {
+          "taskId": "task-3fd5ae0d42",
+          "attempt": 2,
+          "testStatus": "PASSED",
+          "testSummary": "Tests passed (npm test)",
+          "rescanStatus": "FAILED",
+          "rescanSummary": "SonarQube still reports javascript:S1523 in src/app.js",
+          "sonarGateStatus": "SKIPPED",
+          "sonarSummary": "SonarQube Quality Gate: NONE",
+          "overallPassed": false,
+          "failureSummary": "Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE).",
+          "validatedAt": "2026-12-20T18:06:51.924Z"
+        }
+      ],
+      "updatedAt": "2026-12-20T18:06:51.924Z",
+      "lastChangeSummary": "I have resolved the SonarQube S1523 finding in `src/app.js` by commenting out/removing the dynamic code execution via `exec(cmd)`.",
+      "lastFailureSummary": "Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE)."
+    },
+    {
+      "id": "task-4c4af02007",
+      "findingId": "semgrep-4c4af0200759",
+      "fingerprint": "4c4af0200759e536e17d18c5a84fa8179d8ec21bec62cbaf58adfe799ac8496e",
+      "shortFingerprint": "4c4af02007",
+      "source": "semgrep",
+      "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+      "severity": "high",
+      "priority": "P1",
+      "filePath": "src/app.js",
+      "lineNumber": 17,
+      "sanitizedDescription": "Detected calls to child_process from a function argument `req`. This could lead to a command injection if the input is user controllable. Try to avoid calls to child_process, and if it is needed ensure user input is correctly sanitized or sandboxed. ",
+      "branchName": "nightwatch/4c4af02007",
+      "status": "PASSED_READY_FOR_REVIEW",
+      "attempts": 1,
+      "maxAttempts": 2,
+      "validationHistory": [
+        {
+          "taskId": "task-4c4af02007",
+          "attempt": 1,
+          "testStatus": "PASSED",
+          "testSummary": "Tests passed (npm test)",
+          "rescanStatus": "PASSED",
+          "rescanSummary": "Semgrep rescan cleared javascript.lang.security.detect-child-process.detect-child-process",
+          "sonarGateStatus": "SKIPPED",
+          "sonarSummary": "SonarQube Quality Gate: NONE",
+          "overallPassed": true,
+          "failureSummary": "",
+          "validatedAt": "2026-12-20T18:07:30.903Z"
+        }
+      ],
+      "updatedAt": "2026-12-20T18:07:34.781Z",
+      "lastChangeSummary": "Removed the unused `exec` import and the unsafe `child_process` call using `reqUrl.searchParams.get(\"cmd\")` from `src/app.js` to resolve the semgrep finding (`javascript.lang.security.detect-child-process.detect-child-process`).",
+      "prStatus": "SKIPPED"
+    },
+    {
+      "id": "task-6ee4a212e6",
+      "findingId": "semgrep-6ee4a212e687",
+      "fingerprint": "6ee4a212e6876ebdf900af7cd15e8fd62b1403e3d7b8bed21977020fd74f153e",
+      "shortFingerprint": "6ee4a212e6",
+      "source": "semgrep",
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "severity": "medium",
+      "priority": "P2",
+      "filePath": "src/app.js",
+      "lineNumber": 14,
+      "sanitizedDescription": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+      "branchName": "nightwatch/6ee4a212e6",
+      "status": "PASSED_READY_FOR_REVIEW",
+      "attempts": 1,
+      "maxAttempts": 2,
+      "validationHistory": [
+        {
+          "taskId": "task-6ee4a212e6",
+          "attempt": 1,
+          "testStatus": "PASSED",
+          "testSummary": "Tests passed (npm test)",
+          "rescanStatus": "PASSED",
+          "rescanSummary": "Semgrep rescan cleared javascript.browser.security.eval-detected.eval-detected",
+          "sonarGateStatus": "SKIPPED",
+          "sonarSummary": "SonarQube Quality Gate: NONE",
+          "overallPassed": true,
+          "failureSummary": "",
+          "validatedAt": "2026-12-20T18:07:57.949Z"
+        }
+      ],
+      "updatedAt": "2026-12-20T18:08:01.361Z",
+      "lastChangeSummary": "I have resolved the Semgrep `eval-detected` finding in `src/app.js` by replacing `eval(expr)` with `Number(expr)`, ensuring dynamic evaluation from untrusted request parameters is avoided while maintaining the expression-parsing behavior as a numeric conversion.",
+      "prStatus": "SKIPPED"
+    }
+  ],
+  "recoveryEvents": [],
+  "cycleHistory": [
+    {
+      "cycleNumber": 1,
+      "startedAt": "2026-12-20T18:05:44.302Z",
+      "completedAt": "2026-12-20T18:08:01.466Z",
+      "findingsTotal": 3,
+      "humanOnlyCount": 0,
+      "passedCount": 2,
+      "failedCount": 1,
+      "qualityGate": "NONE",
+      "unavailableScanners": []
+    }
+  ],
+  "qualityGate": "NONE",
+  "audit": {
+    "repoPath": "D:\\agent\\clones\\nightwatch-demo-target",
+    "repoName": "nightwatch-demo-target",
+    "defaultBranch": "main",
+    "currentCommit": "bfd241d",
+    "primaryLanguage": "JavaScript",
+    "buildSystems": [
+      "npm"
+    ],
+    "detectedTestCommand": "npm test",
+    "fileCount": 3,
+    "auditedAt": "2026-12-20T18:05:44.451Z"
+  },
+  "completedAt": "2026-12-20T18:08:01.500Z"
+}
