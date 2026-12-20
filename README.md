@@ -107,7 +107,7 @@ npm start -- report              # Regenerate Markdown and HTML reports from lat
 
 ## SonarQube Cloud Integration
 
-- SonarQube Cloud project link: `<ADD_YOUR_SONARCLOUD_PROJECT_URL>`
+- SonarQube Cloud project link: https://sonarcloud.io/project/overview?id=vishalmore-28_nightwatch
 - CI workflow: [`.github/workflows/sonar.yml`](.github/workflows/sonar.yml)
 - Update `sonar-project.properties` with your `sonar.organization` and `sonar.projectKey`, and add `SONAR_TOKEN` as a GitHub Actions secret.
 

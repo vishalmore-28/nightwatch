@@ -74,11 +74,14 @@ function stripProjectPrefix(component: string | undefined, projectKey: string): 
 }
 
 function buildAuthHeaders(token: string): Record<string, string> {
-  const encoded = Buffer.from(`${token}:`, "utf8").toString("base64");
-  return {
-    Authorization: `Basic ${encoded}`,
+  const headers: Record<string, string> = {
     Accept: "application/json",
   };
+  if (token) {
+    const encoded = Buffer.from(`${token}:`, "utf8").toString("base64");
+    headers.Authorization = `Basic ${encoded}`;
+  }
+  return headers;
 }
 
 function normalizeGateStatus(raw: string | undefined): QualityGateState {
@@ -101,7 +104,7 @@ export async function fetchSonarQualityGate(
   fetchFn: typeof fetch = fetch,
   branch?: string,
 ): Promise<QualityGateState> {
-  if (!config.token || !config.projectKey) {
+  if (!config.projectKey) {
     return "UNAVAILABLE";
   }
 
@@ -134,7 +137,7 @@ export async function runSonarScanner(
   const startedAt = Date.now();
   const knownSecrets = config.secretValues ?? (config.token ? [config.token] : []);
 
-  if (!config.token || !config.projectKey) {
+  if (!config.projectKey) {
     return {
       findings: [],
       qualityGate: "UNAVAILABLE",
@@ -143,7 +146,7 @@ export async function runSonarScanner(
         status: "UNAVAILABLE",
         findingsCount: 0,
         qualityGate: "UNAVAILABLE",
-        message: "SONAR_TOKEN or SONAR_TARGET_PROJECT_KEY not configured",
+        message: "SONAR_TARGET_PROJECT_KEY not configured",
         durationMs: Date.now() - startedAt,
       },
     };

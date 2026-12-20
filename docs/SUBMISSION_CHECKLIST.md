@@ -67,7 +67,7 @@ Record a short clip of Tirion reviewing/editing a file inside `D:\agent` for the
 > While developers are away, NightWatch coordinates 5 agents on **Future AGI Omega** to audit a repo with SonarQube Cloud, Semgrep, Gitleaks, and OSV-Scanner; redact secrets before any LLM call (`P0 / human-only`); delegate scoped fixes to **Sonar Tirion** on isolated Git branches; validate with tests + rescans + SonarQube Quality Gate (with 1 bounded retry); survive crashes via atomic checkpoints; and leave an honest morning report.
 >
 > GitHub: https://github.com/vishalmore-28/nightwatch
-> SonarQube Cloud: `<YOUR_SONARCLOUD_URL>`
+> SonarQube Cloud: https://sonarcloud.io/project/overview?id=vishalmore-28_nightwatch
 > Demo: `<YOUR_DEMO_VIDEO_URL>`
 >
 > Built for the Night Shift challenge by **WeMakeDevs**, **Sonar**, and **Future AGI**.
