@@ -168,6 +168,39 @@ export async function listChangedFiles(
   return [...files];
 }
 
+async function stageAndCommitOnRemediationBranch(
+  repoPath: string,
+  defaultBranch: string,
+  branchName: string,
+  commitMessage: string,
+  execFn: CommandExecutor,
+): Promise<{ ok: boolean; committed: boolean; message: string }> {
+  const current = await getCurrentBranch(repoPath, execFn);
+  if (current === defaultBranch || !branchName.startsWith("nightwatch/")) {
+    return {
+      ok: false,
+      committed: false,
+      message: `Safety guard blocked commit on protected branch "${current}"`,
+    };
+  }
+  const dirty = await hasUncommittedChanges(repoPath, execFn);
+  if (!dirty) {
+    return { ok: true, committed: false, message: "Working tree already clean" };
+  }
+  const addRes = await execFn("git", ["add", "-A"], { cwd: repoPath, timeoutMs: 20_000 });
+  if (addRes.exitCode !== 0) {
+    return { ok: false, committed: false, message: `git add failed: ${addRes.stderr}` };
+  }
+  const commitRes = await execFn("git", ["commit", "-m", commitMessage], {
+    cwd: repoPath,
+    timeoutMs: 20_000,
+  });
+  if (commitRes.exitCode !== 0) {
+    return { ok: false, committed: false, message: `git commit failed: ${commitRes.stderr}` };
+  }
+  return { ok: true, committed: true, message: `Committed changes on ${branchName}` };
+}
+
 export async function commitAndPushBranch(
   repoPath: string,
   defaultBranch: string,
@@ -175,27 +208,15 @@ export async function commitAndPushBranch(
   commitMessage: string,
   execFn: CommandExecutor = runCommand,
 ): Promise<GitOperationResult> {
-  const current = await getCurrentBranch(repoPath, execFn);
-  if (current === defaultBranch || !branchName.startsWith("nightwatch/")) {
-    return {
-      ok: false,
-      message: `Safety guard blocked commit/push on protected branch "${current}"`,
-    };
-  }
-
-  const dirty = await hasUncommittedChanges(repoPath, execFn);
-  if (dirty) {
-    const addRes = await execFn("git", ["add", "-A"], { cwd: repoPath, timeoutMs: 20_000 });
-    if (addRes.exitCode !== 0) {
-      return { ok: false, message: `git add failed: ${addRes.stderr}` };
-    }
-    const commitRes = await execFn("git", ["commit", "-m", commitMessage], {
-      cwd: repoPath,
-      timeoutMs: 20_000,
-    });
-    if (commitRes.exitCode !== 0) {
-      return { ok: false, message: `git commit failed: ${commitRes.stderr}` };
-    }
+  const stageRes = await stageAndCommitOnRemediationBranch(
+    repoPath,
+    defaultBranch,
+    branchName,
+    commitMessage,
+    execFn,
+  );
+  if (!stageRes.ok) {
+    return { ok: false, message: stageRes.message };
   }
 
   const pushRes = await execFn("git", ["push", "-u", "origin", branchName], {
@@ -284,29 +305,22 @@ export async function stashFailedAttemptOnBranch(
   commitMessage: string,
   execFn: CommandExecutor = runCommand,
 ): Promise<GitOperationResult> {
-  const current = await getCurrentBranch(repoPath, execFn);
-  if (current === defaultBranch || !branchName.startsWith("nightwatch/")) {
-    return {
-      ok: false,
-      message: `Safety guard blocked WIP commit on protected branch "${current}"`,
-    };
+  const stageRes = await stageAndCommitOnRemediationBranch(
+    repoPath,
+    defaultBranch,
+    branchName,
+    commitMessage,
+    execFn,
+  );
+  if (!stageRes.ok) {
+    return { ok: false, message: stageRes.message };
   }
-  const dirty = await hasUncommittedChanges(repoPath, execFn);
-  if (!dirty) {
-    return { ok: true, message: "Working tree already clean" };
-  }
-  const addRes = await execFn("git", ["add", "-A"], { cwd: repoPath, timeoutMs: 20_000 });
-  if (addRes.exitCode !== 0) {
-    return { ok: false, message: `git add failed: ${addRes.stderr}` };
-  }
-  const commitRes = await execFn("git", ["commit", "-m", commitMessage], {
-    cwd: repoPath,
-    timeoutMs: 20_000,
-  });
-  if (commitRes.exitCode !== 0) {
-    return { ok: false, message: `git commit failed: ${commitRes.stderr}` };
-  }
-  return { ok: true, message: `Preserved failed attempt on isolated branch ${branchName}` };
+  return {
+    ok: true,
+    message: stageRes.committed
+      ? `Preserved failed attempt on isolated branch ${branchName}`
+      : stageRes.message,
+  };
 }
 
 export async function returnToDefaultBranch(
