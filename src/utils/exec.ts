@@ -87,7 +87,9 @@ export function splitCommandString(commandLine: string): {
 function terminateProcess(pid: number | undefined, childKill: () => boolean): void {
   if (process.platform === "win32" && pid !== undefined) {
     try {
-      const killer = spawn("taskkill", ["/PID", String(pid), "/T", "/F"], {
+      const systemRoot = process.env.SystemRoot || "C:\\Windows";
+      const taskkillPath = path.join(systemRoot, "System32", "taskkill.exe");
+      const killer = spawn(taskkillPath, ["/PID", String(pid), "/T", "/F"], {
         shell: false,
         stdio: "ignore",
       });

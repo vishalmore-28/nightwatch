@@ -114,6 +114,14 @@ function readLogLevel(env: NodeJS.ProcessEnv): LogLevel {
   return "INFO";
 }
 
+export function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 export function collectKnownSecrets(env: NodeJS.ProcessEnv): string[] {
   const values: string[] = [];
   for (const key of SENSITIVE_ENV_KEYS) {
@@ -141,7 +149,7 @@ export function loadConfig(
     targetRepoUrl: readString(env, "TARGET_REPO_URL"),
     targetDefaultBranch: readString(env, "TARGET_DEFAULT_BRANCH", "main"),
     targetTestCmd: readString(env, "TARGET_TEST_CMD"),
-    sonarHostUrl: readString(env, "SONAR_HOST_URL", "https://sonarcloud.io").replace(/\/+$/, ""),
+    sonarHostUrl: trimTrailingSlashes(readString(env, "SONAR_HOST_URL", "https://sonarcloud.io")),
     sonarToken: readString(env, "SONAR_TOKEN"),
     sonarTargetProjectKey: readString(env, "SONAR_TARGET_PROJECT_KEY"),
     sonarOrganization: readString(env, "SONAR_ORGANIZATION"),

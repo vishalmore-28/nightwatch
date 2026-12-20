@@ -1,4 +1,5 @@
 import { computeFindingFingerprint } from "../checkpoint.js";
+import { trimTrailingSlashes } from "../config.js";
 import { redactSecrets } from "../logger.js";
 import type {
   Finding,
@@ -108,7 +109,7 @@ export async function fetchSonarQualityGate(
     return "UNAVAILABLE";
   }
 
-  const url = new URL(`${config.hostUrl.replace(/\/+$/, "")}/api/qualitygates/project_status`);
+  const url = new URL(`${trimTrailingSlashes(config.hostUrl)}/api/qualitygates/project_status`);
   url.searchParams.set("projectKey", config.projectKey);
   if (branch) {
     url.searchParams.set("branch", branch);
@@ -152,7 +153,7 @@ export async function runSonarScanner(
     };
   }
 
-  const baseUrl = config.hostUrl.replace(/\/+$/, "");
+  const baseUrl = trimTrailingSlashes(config.hostUrl);
   const issuesUrl = new URL(`${baseUrl}/api/issues/search`);
   issuesUrl.searchParams.set("componentKeys", config.projectKey);
   issuesUrl.searchParams.set("statuses", "OPEN,CONFIRMED,REOPENED");
