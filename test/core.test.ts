@@ -16,6 +16,19 @@ import {
 } from "../src/checkpoint.js";
 import { redactSecrets, redactUnknown, RunLogger, readLogEvents } from "../src/logger.js";
 import { buildSafeEnv, splitCommandString } from "../src/utils/exec.js";
+import { buildSafeEnv, splitCommandString } from "../src/utils/exec.js";
+import { trimTrailingSlashes } from "../src/config.js";
+
+describe("trimTrailingSlashes", () => {
+  it("trims trailing slashes from strings", () => {
+    assert.equal(trimTrailingSlashes("https://example.com/"), "https://example.com");
+    assert.equal(trimTrailingSlashes("https://example.com///"), "https://example.com");
+    assert.equal(trimTrailingSlashes("https://example.com"), "https://example.com");
+    assert.equal(trimTrailingSlashes("/"), "");
+    assert.equal(trimTrailingSlashes(""), "");
+  });
+});
+
 
 describe("logger secret redaction", () => {
   it("redacts known secret values and common token formats", () => {
