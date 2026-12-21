@@ -7,70 +7,624 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0e14;
-      --card: #141923;
-      --border: #252d3d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --ok: #2ea043;
-      --warn: #d29922;
-      --fail: #f85149;
-      --accent: #58a6ff;
+      --bg: #070b14;
+      --bg-glow: #0f172a;
+      --card: rgba(17, 24, 39, 0.92);
+      --card-solid: #111827;
+      --surface: #0b1120;
+      --border: #1f293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --fail: #f87171;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 32px 20px; }
-    .container { max-width: 1020px; margin: 0 auto; }
-    header { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    h2 { margin: 0 0 14px; font-size: 1.15rem; color: var(--accent); }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-    .stat .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .stat .value { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
-    section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 12% -6%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 92% 0%, rgba(129, 140, 248, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 48px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 28px 30px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .brand-mark {
+      width: 64px; height: 64px; border-radius: 16px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 999px; background: var(--ok); display: inline-block; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1.2; }
+    h2 { margin: 0 0 14px; font-size: 1.08rem; letter-spacing: 0.01em; color: #e2e8f0; display: flex; align-items: center; justify-content: space-between; break-after: avoid; }
+    h3 { margin: 6px 0 4px; font-size: 1.02rem; word-break: break-word; }
+    p { margin: 0; }
+    .hero-sub { color: #cbd5e1; font-size: 0.96rem; max-width: 72ch; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: rgba(30, 41, 59, 0.85); border: 1px solid var(--border-strong); color: #cbd5e1; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px 16px; position: relative; overflow: hidden; break-inside: avoid;
+    }
+    .kpi::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); }
+    .kpi.ok::before { background: var(--ok); }
+    .kpi.fail::before { background: var(--fail); }
+    .kpi.warn::before { background: var(--warn); }
+    .kpi.neutral::before { background: #64748b; }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.5rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 18px; }
+    section {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px; break-inside: avoid;
+    }
+    .two-col section { margin-bottom: 0; }
+    .donut-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .donut-num { font-size: 1.25rem; font-weight: 800; fill: #f8fafc; }
+    .donut-sub { font-size: 0.7rem; fill: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; }
+    .legend { display: grid; gap: 8px; flex: 1; min-width: 170px; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #cbd5e1; }
+    .legend-item strong { margin-left: auto; color: #f8fafc; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; flex: none; }
+    .scanner-list { display: grid; gap: 12px; }
+    .scanner-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .scanner-name { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .scanner-meta { font-size: 0.78rem; color: var(--muted); }
+    .bar-track { height: 7px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .bar-fill.ok { background: linear-gradient(90deg, #10b981, #34d399); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.fail { background: var(--fail); }
+    .cycle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .cycle-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; break-inside: avoid; }
+    .cycle-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+    .cycle-num { font-weight: 700; font-size: 0.86rem; color: var(--accent); }
+    .cycle-role { font-size: 0.74rem; color: #cbd5e1; margin: 6px 0 8px; }
+    .stacked-bar { display: flex; height: 6px; border-radius: 999px; background: #1e293b; overflow: hidden; margin-bottom: 6px; }
+    .seg-ok { background: var(--ok); }
+    .seg-fail { background: var(--fail); }
+    .cycle-foot { display: flex; justify-content: space-between; font-size: 0.72rem; }
+    .txt-ok { color: var(--ok); font-weight: 600; }
+    .txt-fail { color: var(--fail); font-weight: 600; }
+    .fix-list { display: grid; gap: 12px; }
+    .fix-card { background: var(--surface); border: 1px solid var(--border-strong); border-left: 4px solid var(--ok); border-radius: 12px; padding: 16px; break-inside: avoid; }
+    .fix-header { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .fix-eyebrow, .gate-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .gate-strip { margin-top: 10px; }
+    .fix-summary { margin-top: 10px; font-size: 0.86rem; color: #cbd5e1; }
+    .btn-link { display: inline-block; padding: 6px 12px; border-radius: 8px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; text-decoration: none; font-size: 0.82rem; font-weight: 600; }
+    .cmd-chip { background: #162032; border: 1px solid var(--border-strong); padding: 5px 9px; border-radius: 7px; font-size: 0.76rem; color: #93c5fd; word-break: break-all; }
+    .attempts { margin-top: 10px; display: grid; gap: 6px; }
+    .attempt-item { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.8rem; padding: 7px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.8); border: 1px solid var(--border); }
+    .attempt-label { font-weight: 700; color: #e2e8f0; }
+    .attempt-detail { color: #cbd5e1; word-break: break-word; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; }
-    code { background: #1e2636; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
-    a { color: var(--accent); text-decoration: none; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: #1e2636; }
-    .badge.ok { background: rgba(46, 160, 67, 0.2); color: #56d364; }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    code { background: #172033; padding: 2px 6px; border-radius: 5px; font-size: 0.82em; color: #e2e8f0; word-break: break-word; }
+    .pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; background: #1e293b; color: #cbd5e1; }
+    .pill.ok { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .pill.fail { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.3); }
+    .pill.warn { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .pill.info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
     .issues { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-    .issue { padding: 10px 14px; border-radius: 8px; border-left: 4px solid var(--border); background: #10141d; }
+    .issue { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--border-strong); background: var(--surface); break-inside: avoid; }
     .issue.p0, .issue.fail { border-left-color: var(--fail); }
     .issue.warn { border-left-color: var(--warn); }
     .issue.info { border-left-color: var(--accent); }
-    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 24px; }
+    .issue-title { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+    .issue p { font-size: 0.86rem; color: #cbd5e1; }
+    .feed { display: grid; gap: 8px; }
+    .feed-item { display: grid; grid-template-columns: 78px 12px 1fr; gap: 10px; align-items: start; font-size: 0.82rem; padding-bottom: 8px; border-bottom: 1px dashed rgba(51, 65, 85, 0.6); break-inside: avoid; }
+    .feed-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .feed-time { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.76rem; padding-top: 2px; }
+    .feed-dot { width: 8px; height: 8px; border-radius: 999px; margin-top: 6px; background: var(--accent); }
+    .feed-dot.ok { background: var(--ok); }
+    .feed-dot.warn { background: var(--warn); }
+    .feed-dot.fail { background: var(--fail); }
+    .feed-agent { font-weight: 700; color: #e2e8f0; margin-right: 6px; }
+    .feed-event { font-size: 0.74rem; color: var(--accent); font-weight: 600; }
+    .steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 0.9rem; color: #cbd5e1; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.78rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 18px; }
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #070b14; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero, section, .fix-card, .issue, .cycle-card, .kpi { box-shadow: none; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>NightWatch Morning Report</h1>
-      <p class="muted">Run <code>run-20261220-181227</code> · Repo <code>nightwatch-demo-target</code> (<code>main</code>) · Runtime 8h 48m · 7 cycle(s) · Status <code>COMPLETED</code></p>
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+          <path d="M18 3L30 8v9c0 7.5-5.1 13.7-12 16-6.9-2.3-12-8.5-12-16V8L18 3z" stroke="#38bdf8" stroke-width="2.2" fill="rgba(56,189,248,0.12)" />
+          <path d="M21 12.2a6.5 6.5 0 1 0 3.2 10.1A5.2 5.2 0 1 1 21 12.2z" fill="#fbbf24" />
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Morning Handover · COMPLETED</div>
+        <h1>Good morning. NightWatch kept watch.</h1>
+        <p class="hero-sub">While you were away for <strong>8h 48m</strong> across <strong>7 cycle(s)</strong>, NightWatch verified <strong>2 fix branch(es)</strong> ready for your review and honestly flagged <strong>1 item(s)</strong> needing human attention.</p>
+        <div class="chip-row">
+          <span class="chip">Run: <code>run-20261220-181227</code></span>
+          <span class="chip">Repo: <code>nightwatch-demo-target</code> (<code>main</code>)</span>
+          <span class="chip">Language: JavaScript</span>
+          <span class="chip">Commit: <code>bfd241d</code></span>
+          <span class="chip">Events: 103</span>
+          <span class="chip">Human merge required</span>
+        </div>
+      </div>
     </header>
-    <div class="grid">
-      <div class="stat"><div class="label">Quality Gate</div><div class="value">NONE</div></div>
-      <div class="stat"><div class="label">Findings</div><div class="value">3</div></div>
-      <div class="stat"><div class="label">Ready for Review</div><div class="value">2</div></div>
-      <div class="stat"><div class="label">Failed / Needs Human</div><div class="value">1</div></div>
-      <div class="stat"><div class="label">Secrets Refused (P0)</div><div class="value">0</div></div>
-      <div class="stat"><div class="label">Crash Recoveries</div><div class="value">0</div></div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Runtime</div><div class="kpi-val">8h 48m</div><div class="kpi-note">7 cycle(s) completed</div></div>
+      <div class="kpi ok"><div class="kpi-label">Ready for Review</div><div class="kpi-val">2</div><div class="kpi-note">67% fix pass rate</div></div>
+      <div class="kpi warn"><div class="kpi-label">Needs Human</div><div class="kpi-val">1</div><div class="kpi-note">2 retry attempt(s)</div></div>
+      <div class="kpi ok"><div class="kpi-label">Secrets Refused</div><div class="kpi-val">0</div><div class="kpi-note">P0 · never sent to AI</div></div>
+      <div class="kpi neutral"><div class="kpi-label">Crash Recoveries</div><div class="kpi-val">0</div><div class="kpi-note">Atomic checkpoints</div></div>
+      <div class="kpi neutral"><div class="kpi-label">Target Sonar Gate</div><div class="kpi-val">NONE</div><div class="kpi-note">3 deduped findings</div></div>
     </div>
+
+    <div class="two-col">
+      <section>
+        <h2>Remediation Outcome <span class="pill neutral">3 total</span></h2>
+        <div class="donut-wrap">
+    <svg class="donut" viewBox="0 0 140 140" width="144" height="144" role="img" aria-label="Remediation outcome chart">
+      <circle cx="70" cy="70" r="52" fill="none" stroke="#1f293b" stroke-width="14" />
+      <g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="52" fill="none" stroke="#34d399" stroke-width="14" stroke-dasharray="217.82 326.73" stroke-dashoffset="0.00" stroke-linecap="butt" /><circle cx="70" cy="70" r="52" fill="none" stroke="#f87171" stroke-width="14" stroke-dasharray="108.91 326.73" stroke-dashoffset="-217.82" stroke-linecap="butt" /></g>
+      <text x="70" y="66" text-anchor="middle" class="donut-num">2/3</text>
+      <text x="70" y="84" text-anchor="middle" class="donut-sub">verified</text>
+    </svg>
+    <div class="legend"><div class="legend-item"><span class="dot" style="background:#34d399"></span><span>Ready for Review</span><strong>2</strong></div><div class="legend-item"><span class="dot" style="background:#f87171"></span><span>Failed / Needs Human</span><strong>1</strong></div><div class="legend-item"><span class="dot" style="background:#fbbf24"></span><span>Human-Only / Secrets</span><strong>0</strong></div><div class="legend-item"><span class="dot" style="background:#60a5fa"></span><span>Deferred</span><strong>0</strong></div></div>
+  </div>
+      </section>
+      <section>
+        <h2>Scanner Coverage &amp; Speed <span class="pill neutral">4 scanners</span></h2>
+        <div class="scanner-list"><div class="scanner-row">
+        <div class="scanner-head">
+          <div class="scanner-name"><strong>SONARQUBE</strong><span class="pill ok">COMPLETED</span></div>
+          <div class="scanner-meta"><span>1 finding(s)</span> · <span>1.4s</span></div>
+        </div>
+        <div class="bar-track"><div class="bar-fill ok" style="width:8%"></div></div>
+        
+      </div><div class="scanner-row">
+        <div class="scanner-head">
+          <div class="scanner-name"><strong>SEMGREP</strong><span class="pill ok">COMPLETED</span></div>
+          <div class="scanner-meta"><span>2 finding(s)</span> · <span>17.9s</span></div>
+        </div>
+        <div class="bar-track"><div class="bar-fill ok" style="width:100%"></div></div>
+        
+      </div><div class="scanner-row">
+        <div class="scanner-head">
+          <div class="scanner-name"><strong>GITLEAKS</strong><span class="pill ok">COMPLETED</span></div>
+          <div class="scanner-meta"><span>0 finding(s)</span> · <span>645ms</span></div>
+        </div>
+        <div class="bar-track"><div class="bar-fill ok" style="width:4%"></div></div>
+        
+      </div><div class="scanner-row">
+        <div class="scanner-head">
+          <div class="scanner-name"><strong>OSV</strong><span class="pill ok">COMPLETED</span></div>
+          <div class="scanner-meta"><span>0 finding(s)</span> · <span>272ms</span></div>
+        </div>
+        <div class="bar-track"><div class="bar-fill ok" style="width:4%"></div></div>
+        <div class="muted small">No supported dependency manifests/lockfiles found</div>
+      </div></div>
+      </section>
+    </div>
+
     <section>
-      <h2>Fixes Ready for Human Review</h2>
-      <table>
-<thead><tr><th>Task</th><th>Finding</th><th>Branch</th><th>Tests</th><th>Rescan</th><th>Sonar</th><th>PR</th></tr></thead>
-<tbody><tr><td><code>task-4c4af02007</code></td><td>semgrep: <code>javascript.lang.security.detect-child-process.detect-child-process</code><br><span class="muted">src/app.js</span></td><td><code>nightwatch/4c4af02007</code></td><td><span class="badge ok">PASSED</span></td><td><span class="badge ok">PASSED</span></td><td><span class="badge">SKIPPED</span></td><td>Branch only</td></tr>
-<tr><td><code>task-6ee4a212e6</code></td><td>semgrep: <code>javascript.browser.security.eval-detected.eval-detected</code><br><span class="muted">src/app.js</span></td><td><code>nightwatch/6ee4a212e6</code></td><td><span class="badge ok">PASSED</span></td><td><span class="badge ok">PASSED</span></td><td><span class="badge">SKIPPED</span></td><td>Branch only</td></tr></tbody>
-</table>
+      <h2>Autonomous Shift Timeline <span class="muted small">2026-12-20 18:12:27 UTC → 2026-12-21 03:01:19 UTC</span></h2>
+      <div class="cycle-grid"><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #1</span>
+          <span class="muted small">18:12:27 UTC</span>
+        </div>
+        <div class="cycle-role">Audit · Scan · Fix · Validate</div>
+        <div class="stacked-bar" aria-label="Cycle 1 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #2</span>
+          <span class="muted small">18:49:58 UTC</span>
+        </div>
+        <div class="cycle-role">Monitoring · Dedupe check</div>
+        <div class="stacked-bar" aria-label="Cycle 2 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #3</span>
+          <span class="muted small">19:25:43 UTC</span>
+        </div>
+        <div class="cycle-role">Monitoring · Dedupe check</div>
+        <div class="stacked-bar" aria-label="Cycle 3 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #4</span>
+          <span class="muted small">20:01:11 UTC</span>
+        </div>
+        <div class="cycle-role">Monitoring · Dedupe check</div>
+        <div class="stacked-bar" aria-label="Cycle 4 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #5</span>
+          <span class="muted small">20:36:39 UTC</span>
+        </div>
+        <div class="cycle-role">Monitoring · Dedupe check</div>
+        <div class="stacked-bar" aria-label="Cycle 5 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #6</span>
+          <span class="muted small">21:12:06 UTC</span>
+        </div>
+        <div class="cycle-role">Monitoring · Dedupe check</div>
+        <div class="stacked-bar" aria-label="Cycle 6 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div><div class="cycle-card">
+        <div class="cycle-top">
+          <span class="cycle-num">Cycle #7</span>
+          <span class="muted small">03:00:59 UTC</span>
+        </div>
+        <div class="cycle-role">Monitoring · Dedupe check</div>
+        <div class="stacked-bar" aria-label="Cycle 7 results">
+          <span class="seg-ok" style="width:67%"></span>
+          <span class="seg-fail" style="width:33%"></span>
+        </div>
+        <div class="cycle-foot">
+          <span class="txt-ok">2 pass</span>
+          <span class="txt-fail">1 fail</span>
+          <span class="muted">3 total</span>
+        </div>
+      </div></div>
     </section>
+
     <section>
-      <h2>What Went Wrong / Refused / Needs You</h2>
-      <ul class="issues"><li class="issue fail"><strong>FIX FAILED:</strong> <code>task-3fd5ae0d42</code> (javascript:S1523, 2/2 attempts) — Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE). No PR opened.</li></ul>
+      <h2>Fixes Ready for Human Review <span class="pill ok">2 verified branch(es)</span></h2>
+      <div class="fix-list"><article class="fix-card">
+        <div class="fix-header">
+          <div>
+            <div class="fix-eyebrow">
+              <span class="pill fail">P1 · HIGH</span>
+              <span class="pill neutral">semgrep</span>
+              <span class="pill ok">READY FOR REVIEW</span>
+            </div>
+            <h3>javascript.lang.security.detect-child-process.detect-child-process</h3>
+            <p class="muted small">Task <code>task-4c4af02007</code> · File <code>src/app.js:17</code> · Branch <code>nightwatch/4c4af02007</code></p>
+          </div>
+          <div class="fix-action"><code class="cmd-chip">git diff main..nightwatch/4c4af02007</code></div>
+        </div>
+        <p class="fix-summary">I have removed the unused `exec` import and the conditional `exec(cmd)` call referencing `req` in `src/app.js` to resolve the Semgrep `detect-child-process` finding.</p>
+        <div class="gate-strip">
+          <span class="pill ok">Tests: PASSED</span>
+          <span class="pill ok">Rescan: PASSED</span>
+          <span class="pill neutral">Sonar Gate: SKIPPED</span>
+          <span class="pill neutral">2/2 attempt(s)</span>
+        </div>
+        <div class="attempts"><div class="attempt-item fail">
+        <span class="attempt-label">Attempt 1</span>
+        <span class="pill fail">FAILED</span>
+        <span class="attempt-detail">Rescan failed: Semgrep still reports javascript.lang.security.detect-child-process.detect-child-process in src/app.js</span>
+      </div><div class="attempt-item ok">
+        <span class="attempt-label">Attempt 2</span>
+        <span class="pill ok">PASSED</span>
+        <span class="attempt-detail">All applicable gates passed.</span>
+      </div></div>
+      </article><article class="fix-card">
+        <div class="fix-header">
+          <div>
+            <div class="fix-eyebrow">
+              <span class="pill warn">P2 · MEDIUM</span>
+              <span class="pill neutral">semgrep</span>
+              <span class="pill ok">READY FOR REVIEW</span>
+            </div>
+            <h3>javascript.browser.security.eval-detected.eval-detected</h3>
+            <p class="muted small">Task <code>task-6ee4a212e6</code> · File <code>src/app.js:14</code> · Branch <code>nightwatch/6ee4a212e6</code></p>
+          </div>
+          <div class="fix-action"><code class="cmd-chip">git diff main..nightwatch/6ee4a212e6</code></div>
+        </div>
+        <p class="fix-summary">I have fixed the Semgrep finding in `src/app.js` by replacing the use of `eval(expr)` with `Number(expr)` to eliminate the code injection vulnerability while preserving safe numeric expression evaluation as expected by …</p>
+        <div class="gate-strip">
+          <span class="pill ok">Tests: PASSED</span>
+          <span class="pill ok">Rescan: PASSED</span>
+          <span class="pill neutral">Sonar Gate: SKIPPED</span>
+          <span class="pill neutral">1/2 attempt(s)</span>
+        </div>
+        <div class="attempts"><div class="attempt-item ok">
+        <span class="attempt-label">Attempt 1</span>
+        <span class="pill ok">PASSED</span>
+        <span class="attempt-detail">All applicable gates passed.</span>
+      </div></div>
+      </article></div>
     </section>
-    <footer>Generated by NightWatch (Omega + Tirion) · 102 sanitized log events · Human approval required before merging.</footer>
+
+    <section>
+      <h2>What Went Wrong / Refused / Needs You <span class="pill warn">Honest handover</span></h2>
+      <ul class="issues"><li class="issue fail">
+        <div class="issue-title"><span class="pill fail">FIX FAILED</span> <code>task-3fd5ae0d42</code> · javascript:S1523 (2/2 attempts)</div>
+        <p>Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE). — Incomplete edits isolated on <code>nightwatch/3fd5ae0d42</code>; <strong>no PR opened</strong>.</p>
+        <div class="attempts"><div class="attempt-item fail">
+        <span class="attempt-label">Attempt 1</span>
+        <span class="pill fail">FAILED</span>
+        <span class="attempt-detail">Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE).</span>
+      </div><div class="attempt-item fail">
+        <span class="attempt-label">Attempt 2</span>
+        <span class="pill fail">FAILED</span>
+        <span class="attempt-detail">Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verified (NONE).</span>
+      </div></div>
+      </li></ul>
+    </section>
+
+    <section>
+      <h2>Deduplicated Findings Inventory <span class="pill neutral">3 unique</span></h2>
+      <div class="table-wrap"><table>
+    <thead><tr><th>Priority</th><th>Severity</th><th>Source</th><th>Finding</th><th>Location</th><th>Status</th></tr></thead>
+    <tbody><tr>
+      <td><span class="pill fail">P1</span></td>
+      <td><span class="pill fail">HIGH</span></td>
+      <td><code>sonarqube</code></td>
+      <td><strong>Make sure that this dynamic injection or execution of code is safe.</strong><div class="muted small"><code>javascript:S1523</code></div></td>
+      <td><code>src/app.js:14</code></td>
+      <td><span class="pill fail">FAILED_NEEDS_HUMAN</span></td>
+    </tr><tr>
+      <td><span class="pill fail">P1</span></td>
+      <td><span class="pill fail">HIGH</span></td>
+      <td><code>semgrep</code></td>
+      <td><strong>Detected calls to child_process from a function argument `req`. This could lead to a command in…</strong><div class="muted small"><code>javascript.lang.security.detect-child-process.detect-child-process</code></div></td>
+      <td><code>src/app.js:17</code></td>
+      <td><span class="pill ok">FIXED_READY_FOR_REVIEW</span></td>
+    </tr><tr>
+      <td><span class="pill warn">P2</span></td>
+      <td><span class="pill warn">MEDIUM</span></td>
+      <td><code>semgrep</code></td>
+      <td><strong>Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If thi…</strong><div class="muted small"><code>javascript.browser.security.eval-detected.eval-detected</code></div></td>
+      <td><code>src/app.js:14</code></td>
+      <td><span class="pill ok">FIXED_READY_FOR_REVIEW</span></td>
+    </tr></tbody>
+  </table></div>
+    </section>
+
+    <section>
+      <h2>Shift Activity Feed <span class="muted small">Key milestones from 103 sanitized events</span></h2>
+      <div class="feed"><div class="feed-item">
+        <span class="feed-time">18:12:27 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">scheduler</span>
+          <span class="feed-event">RUN_STARTED</span>
+          <div class="muted small">Started NightWatch run run-20261220-181227 using Omega model &quot;echo&quot; (5 agents registered).</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:27 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">auditor-agent</span>
+          <span class="feed-event">REPO_AUDITED</span>
+          <div class="muted small">Audited nightwatch-demo-target: lang=JavaScript, files=3, commit=bfd241d</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:28 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">auditor-agent</span>
+          <span class="feed-event">SCAN_COMPLETED</span>
+          <div class="muted small">sonarqube completed with 1 findings</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:36 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">auditor-agent</span>
+          <span class="feed-event">SCAN_COMPLETED</span>
+          <div class="muted small">semgrep completed with 2 findings</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:36 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">auditor-agent</span>
+          <span class="feed-event">SCAN_COMPLETED</span>
+          <div class="muted small">gitleaks completed with 0 findings</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:37 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">auditor-agent</span>
+          <span class="feed-event">SCAN_COMPLETED</span>
+          <div class="muted small">osv completed with 0 findings</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:37 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">triage-agent</span>
+          <span class="feed-event">TRIAGE_COMPLETED</span>
+          <div class="muted small">Triaged 3 unique findings (0 duplicates removed, 0 human-only, 3 total tasks).</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:37 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">fixer-agent</span>
+          <span class="feed-event">TIRION_INVOKED</span>
+          <div class="muted small">Running Tirion on task-3fd5ae0d42 (attempt 1/2) on branch nightwatch/3fd5ae0d42</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:53 UTC</span>
+        <span class="feed-dot warn"></span>
+        <div class="feed-body">
+          <span class="feed-agent">validator-agent</span>
+          <span class="feed-event">VALIDATION_RETRY</span>
+          <div class="muted small">task-3fd5ae0d42 attempt 1/2 failed: Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verif…</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:12:53 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">fixer-agent</span>
+          <span class="feed-event">TIRION_INVOKED</span>
+          <div class="muted small">Running Tirion on task-3fd5ae0d42 (attempt 2/2) on branch nightwatch/3fd5ae0d42</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:13:10 UTC</span>
+        <span class="feed-dot warn"></span>
+        <div class="feed-body">
+          <span class="feed-agent">validator-agent</span>
+          <span class="feed-event">VALIDATION_FAILED</span>
+          <div class="muted small">task-3fd5ae0d42 attempt 2/2 failed: Rescan failed: SonarQube still reports javascript:S1523 in src/app.js | SonarQube Quality Gate could not be verif…</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:13:11 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">fixer-agent</span>
+          <span class="feed-event">TIRION_INVOKED</span>
+          <div class="muted small">Running Tirion on task-4c4af02007 (attempt 1/2) on branch nightwatch/4c4af02007</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:13:43 UTC</span>
+        <span class="feed-dot warn"></span>
+        <div class="feed-body">
+          <span class="feed-agent">validator-agent</span>
+          <span class="feed-event">VALIDATION_RETRY</span>
+          <div class="muted small">task-4c4af02007 attempt 1/2 failed: Rescan failed: Semgrep still reports javascript.lang.security.detect-child-process.detect-child-process in src/ap…</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:13:43 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">fixer-agent</span>
+          <span class="feed-event">TIRION_INVOKED</span>
+          <div class="muted small">Running Tirion on task-4c4af02007 (attempt 2/2) on branch nightwatch/4c4af02007</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:14:22 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">validator-agent</span>
+          <span class="feed-event">VALIDATION_PASSED</span>
+          <div class="muted small">task-4c4af02007 passed all gates; branch nightwatch/4c4af02007 ready for human review.</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:14:23 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">fixer-agent</span>
+          <span class="feed-event">TIRION_INVOKED</span>
+          <div class="muted small">Running Tirion on task-6ee4a212e6 (attempt 1/2) on branch nightwatch/6ee4a212e6</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:14:52 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">validator-agent</span>
+          <span class="feed-event">VALIDATION_PASSED</span>
+          <div class="muted small">task-6ee4a212e6 passed all gates; branch nightwatch/6ee4a212e6 ready for human review.</div>
+        </div>
+      </div><div class="feed-item">
+        <span class="feed-time">18:14:53 UTC</span>
+        <span class="feed-dot ok"></span>
+        <div class="feed-body">
+          <span class="feed-agent">report-agent</span>
+          <span class="feed-event">REPORT_GENERATED</span>
+          <div class="muted small">Updated morning report at D:\agent\runs\run-20261220-181227\morning-report.md</div>
+        </div>
+      </div></div>
+    </section>
+
+    <section>
+      <h2>Morning Action Checklist</h2>
+      <ol class="steps">
+        <li>Review and rotate any <strong>P0 secret findings</strong> immediately before touching code.</li>
+        <li>Inspect every verified <code>nightwatch/*</code> branch diff manually — <strong>NightWatch never auto-merges</strong>.</li>
+        <li>Triage any <strong>FAILED_NEEDS_HUMAN</strong> items listed above (their incomplete WIP edits stay isolated off <code>main</code>).</li>
+        <li>Verify your SonarQube Cloud Quality Gate stays green after merging approved changes.</li>
+      </ol>
+    </section>
+
+    <footer>Generated by NightWatch (Future AGI Omega + Sonar Tirion) · 103 redacted JSONL events · All secrets stripped before AI calls · Human approval required before merge.</footer>
   </div>
 </body>
 </html>
