@@ -398,6 +398,11 @@ function renderValidationSteps(task: RemediationTask, knownSecrets: readonly str
   return `<div class="attempts">${steps}</div>`;
 }
 
+function renderSafeInlineCode(text: string, knownSecrets: readonly string[]): string {
+  const escaped = escapeHtml(redactSecrets(text, knownSecrets));
+  return escaped.replaceAll(/`([^`]{1,80})`/g, "<code>$1</code>");
+}
+
 function renderHtmlFixesCards(checkpoint: Checkpoint, knownSecrets: readonly string[]): string {
   const passedTasks = checkpoint.tasks.filter((t) => t.status === "PASSED_READY_FOR_REVIEW");
   if (passedTasks.length === 0) {
@@ -413,7 +418,7 @@ function renderHtmlFixesCards(checkpoint: Checkpoint, knownSecrets: readonly str
         ? `<a class="btn-link" href="${escapeHtml(safePr)}" rel="noopener noreferrer">Open Draft PR</a>`
         : `<code class="cmd-chip">git diff ${escapeHtml(redactSecrets(checkpoint.targetBranch, knownSecrets))}..${safe(task.branchName)}</code>`;
       const summary = task.lastChangeSummary
-        ? `<p class="fix-summary">${escapeHtml(redactSecrets(truncateText(task.lastChangeSummary, 220), knownSecrets))}</p>`
+        ? `<p class="fix-summary">${renderSafeInlineCode(truncateText(task.lastChangeSummary, 220), knownSecrets)}</p>`
         : "";
       return `<article class="fix-card">
         <div class="fix-header">
@@ -450,12 +455,12 @@ function renderFindingsInventory(checkpoint: Checkpoint, knownSecrets: readonly 
   const safe = (text: string): string => escapeHtml(redactSecrets(text, knownSecrets));
   const rows = checkpoint.findings
     .map((finding) => `<tr>
-      <td><span class="pill ${severityTone(finding.severity)}">${escapeHtml(finding.priority)}</span></td>
-      <td><span class="pill ${severityTone(finding.severity)}">${escapeHtml(finding.severity.toUpperCase())}</span></td>
-      <td><code>${escapeHtml(finding.source)}</code></td>
-      <td><strong>${safe(truncateText(finding.title, 96))}</strong><div class="muted small"><code>${safe(finding.ruleId)}</code></div></td>
-      <td><code>${safe(finding.filePath)}:${finding.lineNumber}</code></td>
-      <td><span class="pill ${statusTone(finding.status === "FIXED_READY_FOR_REVIEW" ? "PASSED" : finding.status === "FAILED_NEEDS_HUMAN" ? "FAILED" : "WARN")}">${escapeHtml(finding.status)}</span></td>
+      <td class="nowrap"><span class="pill ${severityTone(finding.severity)}">${escapeHtml(finding.priority)}</span></td>
+      <td class="nowrap"><span class="pill ${severityTone(finding.severity)}">${escapeHtml(finding.severity.toUpperCase())}</span></td>
+      <td class="nowrap"><code class="nowrap">${escapeHtml(finding.source)}</code></td>
+      <td><strong>${renderSafeInlineCode(truncateText(finding.title, 96), knownSecrets)}</strong><div class="muted small"><code>${safe(finding.ruleId)}</code></div></td>
+      <td class="nowrap"><code class="nowrap">${safe(finding.filePath)}:${finding.lineNumber}</code></td>
+      <td class="nowrap"><span class="pill ${statusTone(finding.status === "FIXED_READY_FOR_REVIEW" ? "PASSED" : finding.status === "FAILED_NEEDS_HUMAN" ? "FAILED" : "WARN")}">${escapeHtml(finding.status)}</span></td>
     </tr>`)
     .join("");
 
@@ -669,6 +674,7 @@ function buildReportStyles(): string {
     .attempt-label { font-weight: 700; color: #e2e8f0; }
     .attempt-detail { color: #cbd5e1; word-break: break-word; }
     .table-wrap { overflow-x: auto; }
+    .nowrap { white-space: nowrap; word-break: normal; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -702,6 +708,8 @@ function buildReportStyles(): string {
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
       .hero { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {

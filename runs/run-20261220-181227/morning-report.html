@@ -125,6 +125,7 @@
     .attempt-label { font-weight: 700; color: #e2e8f0; }
     .attempt-detail { color: #cbd5e1; word-break: break-word; }
     .table-wrap { overflow-x: auto; }
+    .nowrap { white-space: nowrap; word-break: normal; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -158,6 +159,8 @@
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
       .hero { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
@@ -375,7 +378,7 @@
           </div>
           <div class="fix-action"><code class="cmd-chip">git diff main..nightwatch/4c4af02007</code></div>
         </div>
-        <p class="fix-summary">I have removed the unused `exec` import and the conditional `exec(cmd)` call referencing `req` in `src/app.js` to resolve the Semgrep `detect-child-process` finding.</p>
+        <p class="fix-summary">I have removed the unused <code>exec</code> import and the conditional <code>exec(cmd)</code> call referencing <code>req</code> in <code>src/app.js</code> to resolve the Semgrep <code>detect-child-process</code> finding.</p>
         <div class="gate-strip">
           <span class="pill ok">Tests: PASSED</span>
           <span class="pill ok">Rescan: PASSED</span>
@@ -404,7 +407,7 @@
           </div>
           <div class="fix-action"><code class="cmd-chip">git diff main..nightwatch/6ee4a212e6</code></div>
         </div>
-        <p class="fix-summary">I have fixed the Semgrep finding in `src/app.js` by replacing the use of `eval(expr)` with `Number(expr)` to eliminate the code injection vulnerability while preserving safe numeric expression evaluation as expected by …</p>
+        <p class="fix-summary">I have fixed the Semgrep finding in <code>src/app.js</code> by replacing the use of <code>eval(expr)</code> with <code>Number(expr)</code> to eliminate the code injection vulnerability while preserving safe numeric expression evaluation as expected by …</p>
         <div class="gate-strip">
           <span class="pill ok">Tests: PASSED</span>
           <span class="pill ok">Rescan: PASSED</span>
@@ -441,26 +444,26 @@
       <div class="table-wrap"><table>
     <thead><tr><th>Priority</th><th>Severity</th><th>Source</th><th>Finding</th><th>Location</th><th>Status</th></tr></thead>
     <tbody><tr>
-      <td><span class="pill fail">P1</span></td>
-      <td><span class="pill fail">HIGH</span></td>
-      <td><code>sonarqube</code></td>
+      <td class="nowrap"><span class="pill fail">P1</span></td>
+      <td class="nowrap"><span class="pill fail">HIGH</span></td>
+      <td class="nowrap"><code class="nowrap">sonarqube</code></td>
       <td><strong>Make sure that this dynamic injection or execution of code is safe.</strong><div class="muted small"><code>javascript:S1523</code></div></td>
-      <td><code>src/app.js:14</code></td>
-      <td><span class="pill fail">FAILED_NEEDS_HUMAN</span></td>
+      <td class="nowrap"><code class="nowrap">src/app.js:14</code></td>
+      <td class="nowrap"><span class="pill fail">FAILED_NEEDS_HUMAN</span></td>
     </tr><tr>
-      <td><span class="pill fail">P1</span></td>
-      <td><span class="pill fail">HIGH</span></td>
-      <td><code>semgrep</code></td>
-      <td><strong>Detected calls to child_process from a function argument `req`. This could lead to a command in…</strong><div class="muted small"><code>javascript.lang.security.detect-child-process.detect-child-process</code></div></td>
-      <td><code>src/app.js:17</code></td>
-      <td><span class="pill ok">FIXED_READY_FOR_REVIEW</span></td>
+      <td class="nowrap"><span class="pill fail">P1</span></td>
+      <td class="nowrap"><span class="pill fail">HIGH</span></td>
+      <td class="nowrap"><code class="nowrap">semgrep</code></td>
+      <td><strong>Detected calls to child_process from a function argument <code>req</code>. This could lead to a command in…</strong><div class="muted small"><code>javascript.lang.security.detect-child-process.detect-child-process</code></div></td>
+      <td class="nowrap"><code class="nowrap">src/app.js:17</code></td>
+      <td class="nowrap"><span class="pill ok">FIXED_READY_FOR_REVIEW</span></td>
     </tr><tr>
-      <td><span class="pill warn">P2</span></td>
-      <td><span class="pill warn">MEDIUM</span></td>
-      <td><code>semgrep</code></td>
+      <td class="nowrap"><span class="pill warn">P2</span></td>
+      <td class="nowrap"><span class="pill warn">MEDIUM</span></td>
+      <td class="nowrap"><code class="nowrap">semgrep</code></td>
       <td><strong>Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If thi…</strong><div class="muted small"><code>javascript.browser.security.eval-detected.eval-detected</code></div></td>
-      <td><code>src/app.js:14</code></td>
-      <td><span class="pill ok">FIXED_READY_FOR_REVIEW</span></td>
+      <td class="nowrap"><code class="nowrap">src/app.js:14</code></td>
+      <td class="nowrap"><span class="pill ok">FIXED_READY_FOR_REVIEW</span></td>
     </tr></tbody>
   </table></div>
     </section>
