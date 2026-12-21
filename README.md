@@ -124,6 +124,13 @@ npm start -- report              # Regenerate Markdown and HTML reports from lat
 - **[CRASH RECOVERY]** `2026-12-23T03:12:41.000Z`: Resumed from `REMEDIATE_WITH_TIRION` (completed: REPO_AUDIT, SCAN_ALL, TRIAGE_AND_PRIORITIZE).
 ```
 
+## AI Tools Used
+
+- **Sonar Tirion (`v0.5.0.983`)** — primary runtime coding agent invoked headlessly (`tirion --prompt`) to remediate findings on isolated branches, inspect `src/checkpoint.ts` (`sess_f03039bc3256f5f8`), and author unit tests in `test/core.test.ts` and `test/git.test.ts` (`sess_fd9fdecf70ff1c9f`).
+- **Google Gemini (`gemini-3.5-flash-lite`)** — LLM backend configured inside Tirion via Google Gemini API.
+- **Future AGI Omega (`@future-agi/omega-core` + `@future-agi/omega-memory`)** — 5-agent orchestration runtime using the built-in offline `EchoModelProvider` by default (configurable via `OMEGA_MODEL`).
+- **Antigravity (Google DeepMind)** — used during development for initial TypeScript scaffolding, Windows sandbox/CI troubleshooting, README/report polish, and aligning TypeScript types on Tirion-authored tests (`9b15092`).
+
 ## Security Limitations & Safeguards
 
 - NightWatch does **not** guarantee that all vulnerabilities are detected or replace professional security audits.
