@@ -16,7 +16,6 @@ import {
 } from "../src/checkpoint.js";
 import { redactSecrets, redactUnknown, RunLogger, readLogEvents } from "../src/logger.js";
 import { buildSafeEnv, splitCommandString } from "../src/utils/exec.js";
-import { buildSafeEnv, splitCommandString } from "../src/utils/exec.js";
 import { trimTrailingSlashes } from "../src/config.js";
 
 describe("trimTrailingSlashes", () => {

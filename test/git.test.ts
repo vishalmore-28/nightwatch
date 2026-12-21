@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import type { CommandExecutor } from "../src/scanners/semgrep.js";
+import type { CommandResult } from "../src/types.js";
 import { buildRemediationBranchName, stashFailedAttemptOnBranch } from "../src/utils/git.js";
-import type { CommandResult, CommandOptions } from "../src/utils/exec.js";
+
+function okResult(cmd: string, args: readonly string[], stdout = ""): CommandResult {
+  return {
+    command: cmd,
+    args,
+    exitCode: 0,
+    stdout,
+    stderr: "",
+    timedOut: false,
+    notFound: false,
+    durationMs: 1,
+  };
+}
 
 describe("git utilities with mock execFn", () => {
   it("buildRemediationBranchName constructs correct safe branch names", () => {
@@ -9,20 +23,20 @@ describe("git utilities with mock execFn", () => {
     assert.equal(branch, "nightwatch/abc123xyz");
 
     const special = buildRemediationBranchName("a/b-c_d.e#f!");
-    assert.equal(special, "nightwatch/ab-c_de");
+    assert.equal(special, "nightwatch/ab-c_def");
   });
 
   it("stashFailedAttemptOnBranch stages and commits using mock execFn successfully", async () => {
-    const calls: Array<{ cmd: string; args: string[] }> = [];
-    const mockExec = async (cmd: string, args: string[], _opts?: CommandOptions): Promise<CommandResult> => {
+    const calls: Array<{ cmd: string; args: readonly string[] }> = [];
+    const mockExec: CommandExecutor = async (cmd, args) => {
       calls.push({ cmd, args });
       if (cmd === "git" && args[0] === "rev-parse") {
-        return { exitCode: 0, stdout: "main\n", stderr: "", durationMs: 1 };
+        return okResult(cmd, args, "nightwatch/abc123\n");
       }
       if (cmd === "git" && args[0] === "status") {
-        return { exitCode: 0, stdout: " M src/index.ts\n", stderr: "", durationMs: 1 };
+        return okResult(cmd, args, " M src/index.ts\n");
       }
-      return { exitCode: 0, stdout: "", stderr: "", durationMs: 1 };
+      return okResult(cmd, args);
     };
 
     const result = await stashFailedAttemptOnBranch(
@@ -35,18 +49,15 @@ describe("git utilities with mock execFn", () => {
 
     assert.equal(result.ok, true);
     assert.match(result.message, /Preserved failed attempt/);
-    assert.equal(calls.some(c => c.cmd === "git" && c.args.includes("commit")), true);
+    assert.equal(calls.some((c) => c.cmd === "git" && c.args.includes("commit")), true);
   });
 
   it("stashFailedAttemptOnBranch handles clean working tree gracefully", async () => {
-    const mockExec = async (cmd: string, args: string[], _opts?: CommandOptions): Promise<CommandResult> => {
+    const mockExec: CommandExecutor = async (cmd, args) => {
       if (cmd === "git" && args[0] === "rev-parse") {
-        return { exitCode: 0, stdout: "main\n", stderr: "", durationMs: 1 };
+        return okResult(cmd, args, "nightwatch/abc123\n");
       }
-      if (cmd === "git" && args[0] === "status") {
-        return { exitCode: 0, stdout: "", stderr: "", durationMs: 1 };
-      }
-      return { exitCode: 0, stdout: "", stderr: "", durationMs: 1 };
+      return okResult(cmd, args);
     };
 
     const result = await stashFailedAttemptOnBranch(
@@ -62,11 +73,11 @@ describe("git utilities with mock execFn", () => {
   });
 
   it("stashFailedAttemptOnBranch prevents staging/committing on protected default branch", async () => {
-    const mockExec = async (cmd: string, args: string[], _opts?: CommandOptions): Promise<CommandResult> => {
+    const mockExec: CommandExecutor = async (cmd, args) => {
       if (cmd === "git" && args[0] === "rev-parse") {
-        return { exitCode: 0, stdout: "main\n", stderr: "", durationMs: 1 };
+        return okResult(cmd, args, "main\n");
       }
-      return { exitCode: 0, stdout: "", stderr: "", durationMs: 1 };
+      return okResult(cmd, args);
     };
 
     const result = await stashFailedAttemptOnBranch(
